@@ -771,7 +771,8 @@ button.menu__search__btn {
   gap: 0.5rem;
 
   position: fixed;
-  overflow: hidden;
+  /* visible: the footer sentence (h1) must not be clipped by the narrow, fit-content overlay box */
+  overflow: visible;
 
   mix-blend-mode: lighten;
   color: #fff;
@@ -810,6 +811,7 @@ main.open {
   bottom: 1rem;
 
   width: fit-content;
+  white-space: nowrap;
 
   font-family: var(--info-font);
   font-size: 0.875rem;
@@ -883,7 +885,8 @@ main.open {
   border: 1px solid #fff;
 }
 
-.menu__contents > .menu__list > li > a.disabled mark {
+.menu__contents > .menu__list > li > a.disabled mark,
+.menu__contents > .menu__list > li > a.current mark {
   background: #fff;
 }
 
@@ -2183,7 +2186,8 @@ Interview
 
   .menu__contents > h1 {
     font-size: 0.75rem;
-    width: calc(100% - 2rem);
+    width: max-content;
+    max-width: calc(100vw - 2.5rem);
     margin: 1rem auto 0;
   }
 
