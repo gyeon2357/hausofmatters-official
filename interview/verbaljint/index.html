@@ -8,6 +8,15 @@
       content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width"
     />
 
+  <script>
+    /* theme (dark/light) — applied before first paint to avoid a flash */
+    try {
+      if (localStorage.getItem("hom-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-ui", "light");
+      }
+    } catch (e) {}
+  </script>
     <title>Interview | 버벌진트</title>
     <meta
       name="description"
@@ -116,7 +125,7 @@
     </style>
   </head>
 
-  <body>
+  <body class="interview-detail">
     <!-- Splash -->
     <section class="loading" aria-hidden="true">
       <a class="logo" href="#" tabindex="-1"></a>

@@ -3117,3 +3117,150 @@ button:focus-visible,
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------------
+   Interview detail: theme toggle, light theme, no noise background
+   --------------------------------------------------------------- */
+
+/* back-to-top: image icon */
+.to-top img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* no noise texture on interview detail pages */
+body.interview-detail {
+  background-image: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* reading progress line: blurred + dimmed together with the page while the menu overlay is open */
+.read-progress {
+  transition: filter 0.25s ease-in-out;
+}
+
+body:has(.menu__contents.is_active) .read-progress {
+  -webkit-filter: blur(16px) brightness(0.55);
+  filter: blur(16px) brightness(0.55);
+}
+
+/* theme button: mirror of the menu button (left side of the header) */
+:root {
+  /* vertical centre of the header controls inside their 2rem box (same as the menu button lines) */
+  --ctl-cy: calc(0.6875rem + 0.5px);
+}
+
+.theme-btn {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  margin: 0;
+  padding: 1rem 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+
+.theme-btn:hover {
+  opacity: 0.6;
+}
+
+.theme-btn__wrap {
+  display: block;
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+}
+
+.theme-btn__wrap img {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: var(--ctl-cy);
+  transform: translate(-50%, -50%);
+  width: 1.375rem;
+  height: auto;
+}
+
+@media only screen and (min-width: 1440px) {
+  :root {
+    --ctl-cy: calc(2rem * var(--ui-scale) - 1rem);
+  }
+
+  .theme-btn__wrap {
+    width: calc(2rem * var(--ui-scale));
+    height: calc(2rem * var(--ui-scale));
+  }
+
+  .theme-btn__wrap img {
+    width: calc(1.375rem * var(--ui-scale));
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .theme-btn {
+    padding: 0.915rem 1rem;
+  }
+
+  .theme-btn__wrap img {
+    width: 1.25rem;
+  }
+}
+
+/* light theme (user choice, menu closed): background / text colours inverted */
+html[data-ui="light"] {
+  --color-bg: #fbfbfb;
+  --color-text: rgb(28 29 35 / 90%);
+  --color-link: rgb(28 29 35 / 90%);
+  --color-link-hover: rgb(28 29 35 / 100%);
+  color-scheme: light;
+}
+
+html[data-ui="light"] section.loading {
+  background: #fbfbfb;
+  color: #1c1d23;
+}
+
+html[data-ui="light"] section.loading .logo {
+  filter: invert(1);
+}
+
+html[data-ui="light"] .page-title p {
+  color: #6b6b6b;
+}
+
+html[data-ui="light"] .content__title.type-small,
+html[data-ui="light"] .other-interview .other-interview__btn,
+html[data-ui="light"] .to-top {
+  background: #0000001a;
+}
+
+html[data-ui="light"] .frame--footer div.link > a > span {
+  background: #00000018;
+}
+
+html[data-ui="light"] .other-interview .other-interview__btn:hover,
+html[data-ui="light"] .to-top.show:hover {
+  background: #00000033;
+}
+
+html[data-ui="light"] .to-top img {
+  filter: invert(1);
+}
+
+html[data-ui="light"] .read-progress {
+  background: #111;
+}
+
+html[data-ui="light"] .thumb-container .mag__popup {
+  background: #0000001a;
+}
