@@ -56,12 +56,10 @@ matchMedia.add("(max-width: 768px)", () => {
 
     .to(
       ".intro__popup",
-      {
-        xPercent: -10,
-        opacity: 1,
-        duration: 0.75,
-        delay: 1.5,
-      },
+      // tab-mode(우측 세로 탭, 백업)면 기존 가로 연출, 아니면 데스크톱과 같은 연출
+      document.querySelector(".intro__popup.tab-mode")
+        ? { xPercent: -10, opacity: 1, duration: 0.75, delay: 1.5 }
+        : { yPercent: -10, opacity: 1, duration: 0.75, delay: 1.5 },
       "start"
     );
 });
