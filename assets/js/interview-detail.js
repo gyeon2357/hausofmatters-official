@@ -63,7 +63,7 @@
   themeBtn.type = "button";
   themeBtn.className = "theme-btn";
   themeBtn.innerHTML =
-    '<span class="theme-btn__wrap"><img src="' + assets + 'theme.svg" alt="" /></span>';
+    '<span class="theme-btn__wrap"><span class="theme-btn__box"></span></span>';
 
   var header = document.querySelector("header");
   if (header) header.insertBefore(themeBtn, header.firstChild);
