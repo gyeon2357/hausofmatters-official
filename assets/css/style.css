@@ -3342,3 +3342,17 @@ html[data-ui="light"] .thumb-container .mag__popup {
     bottom: 3rem;
   }
 }
+
+/* Menu overlay open: floating popups go behind the overlay and get the same blur + dim as the page */
+.intro__popup,
+.interview-popup {
+  transition: filter 0.25s ease-in-out;
+}
+
+body:has(.menu__contents.is_active) .intro__popup,
+body:has(.menu__contents.is_active) .interview-popup {
+  -webkit-filter: blur(16px) brightness(0.55);
+  filter: blur(16px) brightness(0.55);
+  z-index: 100 !important;
+  pointer-events: none;
+}
