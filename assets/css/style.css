@@ -3304,7 +3304,41 @@ html[data-ui="light"] .thumb-container .mag__popup {
     transition: bottom 0.25s ease;
   }
 
+  /* compact size on mobile */
+  .intro__popup:not(.tab-mode) {
+    gap: 0.25rem;
+    padding: 0.375rem 0.25rem 0.25rem;
+  }
+
+  .intro__popup:not(.tab-mode) > p {
+    font-size: 0.625rem;
+  }
+
+  .intro__popup:not(.tab-mode) > p::before {
+    top: 0.4375rem;
+    left: 0.75rem;
+    width: 0.375rem;
+    height: 0.375rem;
+  }
+
+  .intro__popup:not(.tab-mode) .intro__link {
+    gap: 0.125rem;
+  }
+
+  .intro__popup:not(.tab-mode) a {
+    padding: 0.25rem 0.375rem 0.125rem;
+    font-size: 0.5625rem;
+  }
+
+  .intro__popup:not(.tab-mode) img {
+    max-width: 2.25rem;
+  }
+
+  .intro__popup:not(.tab-mode) a > p {
+    padding: 0.25rem 0 0.0625rem;
+  }
+
   body:has(.interview-popup.on) .intro__popup:not(.tab-mode) {
-    bottom: 3.25rem;
+    bottom: 3rem;
   }
 }
