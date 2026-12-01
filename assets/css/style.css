@@ -1977,6 +1977,7 @@ Interview
 
 .grid {
   display: grid;
+  align-items: start;
 
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 
@@ -2004,17 +2005,14 @@ Interview
 .cover {
   width: 100%;
 
-  aspect-ratio: 3 / 4;
-
+  /* interview list thumbnails: width fixed, height follows each image's own ratio */
   overflow: hidden;
 }
 
 .cover img {
   width: 100%;
 
-  height: 100%;
-
-  object-fit: cover;
+  height: auto;
 
   display: block;
 }
